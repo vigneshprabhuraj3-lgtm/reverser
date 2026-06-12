@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Reverser</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef9c3 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+      padding: 48px 40px 40px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* ── Header ── */
+    .card-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .card-header .icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .card-header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+    .card-header p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    /* ── Form elements ── */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #1e293b;
+      background: #f8fafc;
+      resize: vertical;
+      min-height: 110px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+      background: #fff;
+    }
+    textarea::placeholder { color: #94a3b8; }
+
+    /* ── Button ── */
+    button[type="submit"] {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+    }
+    button[type="submit"]:active { transform: translateY(0); }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 20px;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* ── Output box ── */
+    .output-box {
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 18px 20px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+    }
+    .output-box.empty {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      justify-content: center;
+    }
+    .output-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #15803d;
+      word-break: break-word;
+      width: 100%;
+    }
+    .output-placeholder {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* ── Clear link ── */
+    .clear-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .clear-link:hover { color: #6366f1; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Header -->
+  <div class="card-header">
+    <div class="icon">🔄</div>
+    <h1>Word Reverser</h1>
+    <p>Type a word or sentence and hit <strong>Reverse</strong></p>
+  </div>
+
+  <!-- Input form -->
+  <form method="post" action="/reverse">
+    <label for="text">Your Input</label>
+    <textarea
+      id="text"
+      name="text"
+      placeholder="Enter a word or sentence here…"
+      autofocus
+    >{{ input_text }}</textarea>
+
+    <button type="submit">⟳ &nbsp;Reverse</button>
+  </form>
+
+  <!-- Output section -->
+  <div class="divider">Result</div>
+
+  {% if result is not none and result != "" %}
+    <div class="output-box">
+      <span class="output-text">{{ result }}</span>
+    </div>
+  {% else %}
+    <div class="output-box empty">
+      <span class="output-placeholder">Your reversed text will appear here…</span>
+    </div>
+  {% endif %}
+
+  <!-- Clear button -->
+  <a href="/" class="clear-link">✕ &nbsp;Clear</a>
+</div>
+
+</body>
+</html>
